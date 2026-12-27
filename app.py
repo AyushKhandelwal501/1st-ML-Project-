@@ -1,14 +1,27 @@
+
 from src.mlproject.logger import logging
 from src.mlproject.exception import CustomException
+from src.mlproject.components.data_ingestion import DataIngestion
+
 import sys
 
-if __name__=="__main__":
-    logging.info("Starting the application")
-    logging.info("Application is running")
-    logging.info("Application is completed")
+
+if __name__ == "__main__":
+
+    logging.info("The execution has started")
 
     try:
-        a=1/0
+
+        data_ingestion = DataIngestion()
+
+        train_data_path, test_data_path = (
+            data_ingestion.initiate_data_ingestion()
+        )
+
+        print("Train Data Path:", train_data_path)
+        print("Test Data Path:", test_data_path)
+
     except Exception as e:
-        logging.info("Divide by zero exception occured")
-        raise CustomException(e,sys)
+
+        logging.info("Custom Exception")
+        raise CustomException(e, sys)

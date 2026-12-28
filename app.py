@@ -2,6 +2,7 @@
 from src.mlproject.logger import logging
 from src.mlproject.exception import CustomException
 from src.mlproject.components.data_ingestion import DataIngestion
+from src.mlproject.components.data_transformation import DataTransformation
 
 import sys
 
@@ -12,6 +13,7 @@ if __name__ == "__main__":
 
     try:
 
+        # Data Ingestion
         data_ingestion = DataIngestion()
 
         train_data_path, test_data_path = (
@@ -20,6 +22,22 @@ if __name__ == "__main__":
 
         print("Train Data Path:", train_data_path)
         print("Test Data Path:", test_data_path)
+
+        # Data Transformation
+        data_transformation = DataTransformation()
+
+        train_arr, test_arr, preprocessor_path = (
+            data_transformation.initiate_data_transformation(
+                train_data_path,
+                test_data_path
+            )
+        )
+
+        print("Data Transformation Completed")
+
+        print("Train Array Shape:", train_arr.shape)
+        print("Test Array Shape:", test_arr.shape)
+        print("Preprocessor Path:", preprocessor_path)
 
     except Exception as e:
 

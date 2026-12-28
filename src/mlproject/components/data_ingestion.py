@@ -8,7 +8,6 @@ from sklearn.model_selection import train_test_split
 
 from src.mlproject.exception import CustomException
 from src.mlproject.logger import logging
-from src.mlproject.utils import read_sql_data
 
 
 @dataclass
@@ -28,12 +27,18 @@ class DataIngestion:
 
         try:
 
-            # Reading data from MySQL database
-            logging.info("Reading data from MySQL database")
+            logging.info("Reading data from CSV file")
 
-            df = read_sql_data()
+            # Reading data from CSV file
+            df = pd.read_csv(
+                os.path.join(
+                    'notebook',
+                    'data',
+                    'raw.csv'
+                )
+            )
 
-            logging.info("Reading completed from MySQL database")
+            logging.info("Reading completed")
 
             # Create artifacts folder
             os.makedirs(

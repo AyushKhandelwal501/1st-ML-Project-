@@ -3,7 +3,7 @@ from src.mlproject.logger import logging
 from src.mlproject.exception import CustomException
 from src.mlproject.components.data_ingestion import DataIngestion
 from src.mlproject.components.data_transformation import DataTransformation
-
+from src.mlproject.components.model_tranier import ModelTrainerConfig, ModelTrainer
 import sys
 
 
@@ -38,6 +38,11 @@ if __name__ == "__main__":
         print("Train Array Shape:", train_arr.shape)
         print("Test Array Shape:", test_arr.shape)
         print("Preprocessor Path:", preprocessor_path)
+
+        # Model Training 
+        model_trainer = ModelTrainer()
+        print(model_trainer.initiate_model_trainer(train_arr, test_arr))
+
 
     except Exception as e:
 

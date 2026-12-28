@@ -41,7 +41,14 @@ if __name__ == "__main__":
 
         # Model Training 
         model_trainer = ModelTrainer()
-        print(model_trainer.initiate_model_trainer(train_arr, test_arr))
+        
+        r2_square = model_trainer.initiate_model_trainer(
+        train_arr,
+        test_arr
+)
+
+        print(f"Final R2 Score: {r2_square:.4f}")
+        print(f"R2 Percentage: {r2_square * 100:.2f}%")
 
 
     except Exception as e:

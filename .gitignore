@@ -3,6 +3,8 @@ __pycache__/
 *.py[codz]
 *$py.class
 .env
+mlflow.db
+mlruns
 
 # C extensions
 *.so

@@ -198,3 +198,8 @@ __marimo__/
 
 # Streamlit secrets
 .streamlit/secrets.toml
+
+
+# Generated files
+logs/
+bulk_input.csv

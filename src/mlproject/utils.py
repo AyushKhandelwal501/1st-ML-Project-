@@ -74,6 +74,20 @@ def save_object(file_path, obj):
         raise CustomException(e, sys)
 
 
+# Load object
+def load_object(file_path):
+
+    try:
+
+        with open(file_path, "rb") as file_obj:
+
+            return pickle.load(file_obj)
+
+    except Exception as e:
+
+        raise CustomException(e, sys)
+
+
 # Evaluate models
 def evaluate_models(X_train, y_train, X_test, y_test, models, param):
 

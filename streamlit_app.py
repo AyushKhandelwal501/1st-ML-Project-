@@ -84,7 +84,7 @@ st.sidebar.info(
 # Tabs
 tab1, tab2 = st.tabs([
     "Single Prediction",
-    "clk CSV Prediction"
+    "Bulk CSV Prediction"
 ])
 
 
